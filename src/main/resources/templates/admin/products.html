@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('All products')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="admin-layout">
+<div th:replace="~{fragments/layout :: side}"></div>
+<main>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<div class="card scroll"><table>
+    <tr><th>Product</th><th>Shop</th><th>Category</th><th>Price</th><th>Stock</th><th>Active</th></tr>
+    <tr th:each="p : ${products}">
+        <td th:text="${p.name}"></td><td th:text="${p.shop.shopName}"></td><td th:text="${p.category.name}"></td>
+        <td th:text="'₹' + ${p.price}"></td><td th:text="${p.stock}"></td>
+        <td><span th:text="${p.active ? 'Yes' : 'No'}"></span>
+            <form class="inline" th:action="@{/admin/products/{id}/toggle(id=${p.id})}" method="post"><button>Toggle</button></form></td>
+    </tr>
+</table>
+</div>
+</main>
+</div>
+</body>
+</html>

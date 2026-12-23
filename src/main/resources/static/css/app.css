@@ -1,0 +1,336 @@
+/* RetailConnect shared application layout */
+:root {
+	--rc-dark: #0f172a;
+	--rc-dark-2: #1e293b;
+	--rc-accent: #38bdf8;
+	--rc-bg: #f1f5f9;
+	--rc-text: #1e293b;
+	--rc-border: #e2e8f0
+}
+
+* {
+	box-sizing: border-box
+}
+
+html {
+	min-height: 100%;
+	scroll-behavior: smooth
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	display: block;
+	background: var(--rc-bg);
+	color: var(--rc-text);
+	font-family: 'Segoe UI', Arial, sans-serif;
+	line-height: 1.5
+}
+
+a {
+	color: #2563eb;
+	text-decoration: none
+}
+
+a:hover {
+	text-decoration: none
+}
+
+nav.top {
+	position: relative;
+	z-index: 10;
+	min-height: 60px;
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 10px 24px;
+	background: var(--rc-dark);
+	color: #fff;
+	box-shadow: 0 2px 8px rgba(15, 23, 42, .15)
+}
+
+.nav-brand {
+	flex: 0 0 auto
+}
+
+.brand-link {
+	font-size: 1.25rem;
+	font-weight: 700;
+	color: #fff;
+	letter-spacing: .2px
+}
+
+.brand-link span, .sidebar .brand span {
+	color: var(--rc-accent)
+}
+
+.nav-links {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 6px;
+	flex-wrap: wrap
+}
+
+.nav-links a {
+	padding: 7px 11px;
+	border-radius: 7px;
+	color: #e2e8f0;
+	font-size: .9rem
+}
+
+.nav-links a:hover {
+	background: var(--rc-dark-2);
+	color: var(--rc-accent)
+}
+
+.nav-links .nav-logout {
+	color: #fecaca;
+	background: rgba(239, 68, 68, .14)
+}
+
+.app-layout, .admin-layout {
+	display: flex;
+	align-items: stretch;
+	min-height: calc(100vh - 60px);
+	width: 100%;
+}
+
+aside.sidebar {
+	position: relative;
+	flex: 0 0 250px;
+	width: 250px;
+	min-height: calc(100vh - 60px);
+	padding: 20px 14px;
+	background: var(--rc-dark-2);
+	color: #f8fafc;
+	display: flex;
+	flex-direction: column;
+	box-shadow: 2px 0 10px rgba(15, 23, 42, .08)
+}
+
+aside.sidebar .brand {
+	padding: 8px 12px 18px;
+	margin: 0 0 14px;
+	border-bottom: 1px solid rgba(255, 255, 255, .12);
+	font-size: 1.2rem;
+	font-weight: 700;
+	color: #fff
+}
+
+aside.sidebar nav.side-nav {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	flex: 1
+}
+
+aside.sidebar .nav-link {
+	display: block;
+	padding: 10px 13px;
+	border-radius: 8px;
+	color: #cbd5e1;
+	font-size: .93rem;
+	line-height: 1.35;
+	transition: background .18s, color .18s
+}
+
+aside.sidebar .nav-link:hover, aside.sidebar .nav-link.active {
+	background: rgba(56, 189, 248, .15);
+	color: var(--rc-accent)
+}
+
+aside.sidebar>.nav-link.logout {
+	margin-top: 18px;
+	padding: 12px 13px;
+	border-top: 1px solid rgba(255, 255, 255, .12);
+	color: #fecaca
+}
+
+.app-layout>main, .admin-layout>main, .admin-layout>.main-content {
+	flex: 1;
+	min-width: 0;
+	width: auto;
+	max-width: none;
+	margin: 0;
+	padding: 26px 30px
+}
+
+main {
+	min-width: 0
+}
+
+.card, .content-card {
+	background: #fff;
+	border: 1px solid rgba(226, 232, 240, .8);
+	border-radius: 12px;
+	box-shadow: 0 5px 22px rgba(15, 23, 42, .06);
+	padding: 20px;
+	margin-bottom: 18px
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+	gap: 16px
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+	border-radius: 8px
+}
+
+.thumb {
+	width: 100%;
+	height: 160px;
+	object-fit: cover
+}
+
+input, select, textarea {
+	max-width: 100%;
+	padding: 9px 11px;
+	border: 1px solid #cbd5e1;
+	border-radius: 7px;
+	font: inherit;
+	background: #fff
+}
+
+input:focus, select:focus, textarea:focus {
+	outline: 2px solid rgba(56, 189, 248, .25);
+	border-color: #38bdf8
+}
+
+.stack input:not([type=checkbox]), .stack select, .stack textarea {
+	display: block;
+	width: 100%
+}
+
+button, .btn {
+	display: inline-block;
+	background: #2878e5;
+	color: #fff;
+	border: 0;
+	border-radius: 7px;
+	padding: 9px 14px;
+	font: inherit;
+	cursor: pointer;
+	text-decoration: none
+}
+
+button:hover, .btn:hover {
+	filter: brightness(.95);
+	color: #fff
+}
+
+button.danger {
+	background: #c0392b
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse
+}
+
+td, th {
+	padding: 10px 9px;
+	border-bottom: 1px solid #e9eef5;
+	text-align: left;
+	vertical-align: middle
+}
+
+.scroll {
+	width: 100%;
+	overflow-x: auto
+}
+
+.ok, .bad {
+	padding: 10px 13px;
+	border-radius: 7px;
+	margin: 10px 0
+}
+
+.ok {
+	background: #e3f6e8;
+	color: #166534
+}
+
+.bad {
+	background: #fdecea;
+	color: #991b1b
+}
+
+.muted {
+	color: #64748b
+}
+
+form.inline {
+	display: inline
+}
+
+.noimg {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 120px;
+	background: #eceff4;
+	color: #777;
+	border-radius: 8px
+}
+
+@media ( max-width :900px) {
+	nav.top {
+		align-items: flex-start;
+		flex-direction: column;
+		padding: 12px 16px
+	}
+	.nav-links {
+		justify-content: flex-start;
+		width: 100%
+	}
+	.app-layout, .admin-layout {
+		flex-direction: column
+	}
+	aside.sidebar {
+		width: 100%;
+		min-height: 0;
+		flex-basis: auto;
+		padding: 14px
+	}
+	.side-nav {
+		display: grid !important;
+		grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+		gap: 5px !important
+	}
+	.app-layout>main, .admin-layout>main, .admin-layout>.main-content {
+		padding: 20px 16px
+	}
+	.sidebar>.logout {
+		margin-top: 12px !important
+	}
+}
+
+@media ( max-width :520px) {
+	.nav-links a {
+		padding: 6px 8px;
+		font-size: .84rem
+	}
+	.app-layout>main, .admin-layout>main, .admin-layout>.main-content {
+		padding: 16px 12px
+	}
+	.card, .content-card {
+		padding: 15px
+	}
+	.topbar {
+		align-items: flex-start;
+		flex-direction: column
+	}
+}
+
+/* Hide only the unwanted middle navigation */
+/* Remove the unwanted middle navigation bar */
+body > nav:not(.top) {
+    display: none !important;
+}

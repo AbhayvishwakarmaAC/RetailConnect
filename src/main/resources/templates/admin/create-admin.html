@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Admin | Retail-Connect</title>
+
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <link rel="stylesheet" th:href="@{/css/create-admin.css}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <div th:replace="~{fragments/layout :: side}"></div>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div>
+                    <h2>Create New Admin</h2>
+                    <p>Register another administrator for Retail-Connect.</p>
+                </div>
+
+                <div class="admin-profile">Administrator</div>
+
+            </header>
+
+            <!-- FORM SECTION -->
+            <section class="create-admin-section">
+
+                <div class="form-card">
+
+                    <!-- FORM HEADER -->
+                    <div class="form-header">
+
+                        <div class="form-icon">+</div>
+
+                        <div>
+                            <h2>Admin Registration</h2>
+                            <p>Enter the details to create a new admin account.</p>
+                        </div>
+
+                    </div>
+
+                    <!-- ERROR MESSAGE -->
+                    <div class="error-container" th:if="${errorMessage}">
+                        <p class="error-message" th:text="${errorMessage}"></p>
+                    </div>
+
+                    <!-- SUCCESS MESSAGE -->
+                    <div class="success-container" th:if="${successMessage}">
+                        <p th:text="${successMessage}"></p>
+                    </div>
+
+                    <!-- ADMIN FORM -->
+                    <form th:action="@{/admin/create}"
+                          th:object="${adminDTO}"
+                          method="post">
+
+                        <!-- FULL NAME -->
+                        <div class="form-group">
+
+                            <label for="fullName">Full Name</label>
+
+                            <input type="text"
+                                   id="fullName"
+                                   th:field="*{fullName}"
+                                   placeholder="Enter full name"
+                                   required>
+
+                        </div>
+
+                        <!-- EMAIL -->
+                        <div class="form-group">
+
+                            <label for="email">Email Address</label>
+
+                            <input type="email"
+                                   id="email"
+                                   th:field="*{email}"
+                                   placeholder="Enter email address"
+                                   required>
+
+                        </div>
+
+                        <!-- PHONE -->
+                        <div class="form-group">
+
+                            <label for="phone">Phone Number</label>
+
+                            <input type="tel"
+                                   id="phone"
+                                   th:field="*{phone}"
+                                   placeholder="Enter phone number"
+                                   required>
+
+                        </div>
+
+                        <!-- PASSWORD -->
+                        <div class="form-group">
+
+                            <label for="password">Password</label>
+
+                            <input type="password"
+                                   id="password"
+                                   th:field="*{password}"
+                                   placeholder="Enter password"
+                                   minlength="8"
+                                   required>
+
+                        </div>
+
+                        <!-- BUTTONS -->
+                        <div class="form-buttons">
+
+                            <button type="submit" class="btn-create">
+                                Create Admin
+                            </button>
+
+                            <a th:href="@{/admin/dashboard}" class="btn-cancel">
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

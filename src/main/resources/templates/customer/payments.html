@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Payments')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="app-layout">
+<div th:replace="~{fragments/layout :: side}"></div>
+<main>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<div class="card scroll"><h3>Payment and refund history</h3><table>
+    <tr><th>Order</th><th>Method</th><th>Amount</th><th>Status</th><th>Payment ID</th><th>Refund ID</th></tr>
+    <tr th:each="p : ${payments}">
+        <td><a th:href="@{/orders/{id}(id=${p.order.id})}" th:text="'#' + ${p.order.id}"></a></td>
+        <td th:text="${p.method}"></td><td th:text="'₹' + ${p.amount}"></td><td th:text="${p.status}"></td>
+        <td th:text="${p.razorpayPaymentId}"></td><td th:text="${p.refundId}"></td>
+    </tr>
+</table></div>
+</main>
+</div>
+</body>
+</html>

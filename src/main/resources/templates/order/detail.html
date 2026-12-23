@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Order')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="app-layout">
+<div th:replace="~{fragments/layout :: side}"></div>
+<main>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<div class="card" th:with="s=${order.status.name()}">
+    <h2 th:text="'Order #' + ${order.id} + ' · ' + ${s}"></h2>
+    <p th:text="'Customer: ' + ${order.customer.fullName} + ' (' + ${order.customer.phone} + ')'"></p>
+    <p th:text="'Shop: ' + ${order.shop.shopName}"></p>
+    <p th:text="'Deliver to: ' + ${order.deliveryAddress}"></p>
+    <p th:text="'Payment: ' + ${payment.method} + ' · ' + ${payment.status}"></p>
+    <p th:each="i : ${items}">
+        <img th:if="${i.product.hasImage}" th:src="@{/images/product/{id}(id=${i.product.id},thumb=true)}" width="60" alt="">
+        <span th:text="${i.productName + ' × ' + i.quantity + ' @ ₹' + i.unitPrice}"></span>
+    </p>
+    <p th:text="'Delivery fee: ₹' + ${order.deliveryFee ?: 0}"></p>
+    <h3 th:text="'Total: ₹' + ${order.total}"></h3>
+
+    <th:block sec:authorize="hasRole('CUSTOMER')">
+        <a class="btn" th:if="${s == 'AWAITING_PAYMENT'}" th:href="@{/customer/pay/{id}(id=${order.id})}">Pay now</a>
+        <form class="inline" th:if="${s == 'AWAITING_PAYMENT' or s == 'PENDING' or s == 'ACCEPTED'}"
+              th:action="@{/customer/orders/{id}/cancel(id=${order.id})}" method="post"><button class="danger">Cancel order</button></form>
+    </th:block>
+
+    <th:block sec:authorize="hasRole('SHOPKEEPER')">
+        <th:block th:with="next=${s == 'PENDING' ? 'ACCEPTED' : s == 'ACCEPTED' ? 'PREPARING' : s == 'PREPARING' ? 'READY_FOR_DELIVERY' : s == 'READY_FOR_DELIVERY' ? 'DISPATCHED' : s == 'DISPATCHED' ? 'DELIVERED' : null}">
+            <form th:if="${s == 'PREPARING' or s == 'READY_FOR_DELIVERY'}" th:action="@{/shopkeeper/orders/{id}/image(id=${order.id})}" method="post" enctype="multipart/form-data">
+                <label>Pre-delivery photo (required before dispatch)</label>
+                <input type="file" name="image" accept="image/jpeg,image/png" required><button>Upload</button>
+            </form>
+            <form class="inline" th:if="${next != null}" th:action="@{/shopkeeper/orders/{id}/status(id=${order.id})}" method="post">
+                <input type="hidden" name="next" th:value="${next}"><button th:text="'Mark ' + ${next}"></button>
+            </form>
+            <form class="inline" th:if="${s == 'PENDING'}" th:action="@{/shopkeeper/orders/{id}/status(id=${order.id})}" method="post">
+                <input type="hidden" name="next" value="REJECTED"><button class="danger">Reject</button>
+            </form>
+        </th:block>
+    </th:block>
+
+    <form sec:authorize="hasRole('ADMIN')" th:if="${payment.status.name() == 'REFUND_PENDING'}"
+          th:action="@{/admin/orders/{id}/refund(id=${order.id})}" method="post"><button>Retry refund</button></form>
+</div>
+<div class="card" th:if="${delivery != null}">
+    <h3>Pre-delivery photo</h3>
+    <p class="muted" th:text="'Uploaded by ' + ${delivery.uploadedBy.fullName} + ' on ' + ${#temporals.format(delivery.uploadedAt, 'dd MMM yyyy HH:mm')}"></p>
+    <img th:src="@{/images/delivery/{id}(id=${order.id})}" alt="Prepared order">
+</div>
+<th:block sec:authorize="hasRole('CUSTOMER')">
+    <form class="card stack" th:if="${order.status.name() == 'DELIVERED'}" th:action="@{/customer/orders/{id}/complaint(id=${order.id})}" method="post" enctype="multipart/form-data">
+        <h3>Raise a complaint</h3>
+        <select name="productId"><option value="">Whole order</option>
+            <option th:each="i : ${items}" th:value="${i.product.id}" th:text="${i.productName}"></option></select>
+        <select name="category"><option th:each="c : ${categories}" th:value="${c}" th:text="${c}"></option></select>
+        <textarea name="description" maxlength="2000" required></textarea>
+        <input type="file" name="image" accept="image/jpeg,image/png,image/webp" required>
+        <button>Submit complaint</button>
+    </form>
+</th:block>
+</main>
+</div>
+</body>
+</html>

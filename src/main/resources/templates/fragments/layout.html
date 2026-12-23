@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' | RetailConnect'">RetailConnect</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<nav class="top" th:fragment="nav">
+    <div class="nav-brand">
+        <a th:href="@{/}" class="brand-link">Retail-<span>Connect</span></a>
+    </div>
+    <div class="nav-links">
+        <th:block sec:authorize="hasRole('CUSTOMER')">
+            <a th:href="@{/customer/home}">Shop</a>
+            <a th:href="@{/customer/cart}">Cart</a>
+            <a th:href="@{/orders}">My Orders</a>
+            <a th:href="@{/customer/payments}">Payments</a>
+        </th:block>
+        <th:block sec:authorize="hasRole('SHOPKEEPER')">
+            <a th:href="@{/shopkeeper/home}">My Shop</a>
+            <a th:href="@{/shopkeeper/products}">Products</a>
+            <a th:href="@{/orders}">Orders</a>
+        </th:block>
+        <th:block sec:authorize="hasRole('ADMIN')">
+            <a th:href="@{/admin/dashboard}">Dashboard</a>
+            <a th:href="@{/admin/users}">Users</a>
+            <a th:href="@{/orders}">Orders</a>
+            <a th:href="@{/admin/products}">Products</a>
+            <a th:href="@{/admin/categories}">Categories</a>
+        </th:block>
+        <a th:href="@{/complaints}">Complaints</a>
+        <a class="nav-logout" th:href="@{/logout}">Logout</a>
+    </div>
+</nav>
+
+<aside class="sidebar" th:fragment="side">
+
+    <nav class="side-nav">
+        <th:block sec:authorize="hasRole('ADMIN')">
+            <a class="nav-link" th:href="@{/admin/dashboard}">Dashboard</a>
+            <a class="nav-link" th:href="@{/admin/users}">All Users</a>
+            <a class="nav-link" th:href="@{/admin/shopkeepers/pending}">Pending Shopkeepers</a>
+            <a class="nav-link" th:href="@{/admin/users/active}">Active Users</a>
+            <a class="nav-link" th:href="@{/admin/users/inactive}">Inactive Users</a>
+            <a class="nav-link" th:href="@{/admin/create}">Create New Admin</a>
+            <a class="nav-link" th:href="@{/admin/shopkeepers}">All Shopkeepers</a>
+            <a class="nav-link" th:href="@{/orders}">Orders</a>
+            <a class="nav-link" th:href="@{/admin/products}">Products</a>
+            <a class="nav-link" th:href="@{/admin/categories}">Categories</a>
+            <a class="nav-link" th:href="@{/complaints}">Complaints</a>
+        </th:block>
+        <th:block sec:authorize="hasRole('CUSTOMER')">
+            <a class="nav-link" th:href="@{/customer/home}">Shop</a>
+            <a class="nav-link" th:href="@{/customer/cart}">Cart</a>
+            <a class="nav-link" th:href="@{/orders}">My Orders</a>
+            <a class="nav-link" th:href="@{/customer/payments}">Payments</a>
+            <a class="nav-link" th:href="@{/complaints}">Complaints</a>
+        </th:block>
+        <th:block sec:authorize="hasRole('SHOPKEEPER')">
+            <a class="nav-link" th:href="@{/shopkeeper/home}">My Shop</a>
+            <a class="nav-link" th:href="@{/shopkeeper/products}">Products</a>
+            <a class="nav-link" th:href="@{/orders}">Orders</a>
+            <a class="nav-link" th:href="@{/complaints}">Complaints</a>
+        </th:block>
+    </nav>
+    <a class="nav-link logout" th:href="@{/logout}">Logout</a>
+</aside>
+
+<div th:fragment="flash">
+    <p class="ok" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <p class="bad" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+</div>
+
+</body>
+</html>

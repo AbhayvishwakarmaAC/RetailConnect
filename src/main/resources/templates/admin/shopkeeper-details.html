@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopkeeper Details | Admin</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+
+<div class="admin-layout">
+
+    <div th:replace="~{fragments/layout :: side}"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Shopkeeper Details</h2>
+                <p>Review shopkeeper registration information.</p>
+            </div>
+
+            <a th:href="@{/admin/shopkeepers/pending}" class="btn btn-view">
+                Back
+            </a>
+        </header>
+
+        <div th:if="${successMessage}" class="alert success"
+             th:text="${successMessage}"></div>
+
+        <section class="details-grid">
+
+            <div class="content-card shop-image-card">
+                <h3>Shop Image</h3>
+
+                <img th:if="${shopkeeper.image != null}"
+                     th:src="@{/images/shop/{id}(id=${shopkeeper.id})}"
+                     class="shop-large-image"
+                     alt="Shop Image">
+
+                <p th:unless="${shopkeeper.image != null}">
+                    No shop image uploaded.
+                </p>
+            </div>
+
+            <div class="content-card">
+
+                <h3>Registration Information</h3>
+
+                <div class="detail-item">
+                    <label>Shopkeeper Name</label>
+                    <p th:text="${shopkeeper.user.fullName}"></p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Email Address</label>
+                    <p th:text="${shopkeeper.user.email}"></p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Phone Number</label>
+                    <p th:text="${shopkeeper.user.phone}"></p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Account Role</label>
+                    <p th:text="${shopkeeper.user.role}"></p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Verification Status</label>
+                    <p>
+                        <span class="status pending"
+                              th:text="${shopkeeper.status}"></span>
+                    </p>
+                </div>
+
+                <div class="detail-item"
+                     th:if="${shopkeeper.verificationMessage != null}">
+                    <label>Verification Message</label>
+                    <p th:text="${shopkeeper.verificationMessage}"></p>
+                </div>
+
+                <div class="detail-item"
+                     th:if="${shopkeeper.verifiedAt != null}">
+                    <label>Verified At</label>
+                    <p th:text="${shopkeeper.verifiedAt}"></p>
+                </div>
+
+                <div class="verification-actions"
+                     th:if="${shopkeeper.status.name() == 'PENDING'}">
+
+                    <form th:action="@{/admin/shopkeepers/approve/{id}(id=${shopkeeper.id})}"
+                          method="post">
+                        <button type="submit" class="btn btn-success">
+                            Approve Shopkeeper
+                        </button>
+                    </form>
+
+                    <form th:action="@{/admin/shopkeepers/reject/{id}(id=${shopkeeper.id})}"
+                          method="post">
+
+                        <label for="verificationMessage">
+                            Rejection Reason
+                        </label>
+
+                        <textarea id="verificationMessage"
+                                  name="verificationMessage"
+                                  placeholder="Enter reason for rejection..."
+                                  required></textarea>
+
+                        <button type="submit" class="btn btn-danger">
+                            Reject Shopkeeper
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

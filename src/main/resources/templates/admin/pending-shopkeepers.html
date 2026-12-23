@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pending Shopkeepers | Admin</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+
+<div class="admin-layout">
+
+    <div th:replace="~{fragments/layout :: side}"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Pending Shopkeepers</h2>
+                <p>Review and verify new shop registrations.</p>
+            </div>
+        </header>
+
+        <div th:if="${successMessage}" class="alert success"
+             th:text="${successMessage}"></div>
+
+        <section class="content-card">
+
+            <div class="section-heading">
+                <h3>Verification Requests</h3>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Shopkeeper Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Shop Image</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="shop : ${pendingShopkeepers}">
+
+                        <td th:text="${shop.id}"></td>
+                        <td th:text="${shop.user.fullName}"></td>
+                        <td th:text="${shop.user.email}"></td>
+                        <td th:text="${shop.user.phone}"></td>
+
+                        <td>
+                            <img th:if="${shop.image != null}"
+                                 th:src="@{/images/shop/{id}(id=${shop.id})}"
+                                 class="shop-thumbnail"
+                                 alt="Shop Image">
+                            <span th:unless="${shop.image != null}">
+                                No image
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="status pending"
+                                  th:text="${shop.status}"></span>
+                        </td>
+
+                        <td>
+                            <a th:href="@{/admin/shopkeepers/{id}(id=${shop.id})}"
+                               class="btn btn-view">
+                                View Details
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(pendingShopkeepers)}">
+                        <td colspan="7" class="empty-state">
+                            No pending requests.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Complaint')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="app-layout">
+<div th:replace="~{fragments/layout :: side}"></div>
+<main>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<div class="card">
+    <h2 th:text="'Complaint #' + ${c.id} + ' · ' + ${c.status}"></h2>
+    <p>Order <a th:href="@{/orders/{id}(id=${c.order.id})}" th:text="'#' + ${c.order.id}"></a></p>
+    <p th:text="'Customer: ' + ${c.order.customer.fullName} + ' · ' + ${c.order.customer.phone}"></p>
+    <p th:text="'Shop: ' + ${c.order.shop.shopName} + ' · ' + ${c.order.shop.user.phone}"></p>
+    <p th:if="${c.product != null}" th:text="'Product: ' + ${c.product.name}"></p>
+    <p th:text="${c.category} + ': ' + ${c.description}"></p>
+    <img th:src="@{/images/complaint/{id}(id=${c.id})}" alt="Complaint evidence">
+</div>
+<div class="card">
+    <h3>History</h3>
+    <p th:each="m : ${history}">
+        <b th:text="${m.sender.fullName + ' (' + m.sender.role + ')'}"></b>
+        <span class="muted" th:text="${#temporals.format(m.sentAt, 'dd MMM HH:mm') + ' · ' + m.statusAfter + ' · ' + m.audience}"></span><br>
+        <span th:text="${m.message}"></span>
+    </p>
+</div>
+<form class="card stack" th:if="${c.status.name() != 'CLOSED'}" th:action="@{/complaints/{id}/reply(id=${c.id})}" method="post">
+    <textarea name="message" maxlength="2000" placeholder="Message or remarks" required></textarea>
+    <th:block sec:authorize="hasRole('ADMIN')">
+        <label>Visible to</label>
+        <select name="audience"><option th:each="a : ${audiences}" th:value="${a}" th:text="${a}"></option></select>
+        <label>Set status</label>
+        <select name="status"><option th:each="s : ${statuses}" th:value="${s}" th:text="${s}" th:selected="${s == c.status}"></option></select>
+    </th:block>
+    <button>Send</button>
+</form>
+<form sec:authorize="hasRole('ADMIN')" th:if="${c.status.name() == 'CLOSED'}" th:action="@{/complaints/{id}/delete(id=${c.id})}" method="post" class="card">
+    <p>This complaint is resolved. You can permanently delete it now.</p>
+    <button type="submit" onclick="return confirm('Delete this resolved complaint permanently?')">Delete resolved complaint</button>
+</form>
+</main>
+</div>
+</body>
+</html>

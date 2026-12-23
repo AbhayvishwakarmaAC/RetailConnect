@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Orders')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="app-layout">
+<div th:replace="~{fragments/layout :: side}"></div>
+<main>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<div class="card scroll"><h3>Orders</h3><table>
+    <tr><th>Order</th><th>Date</th><th>Customer</th><th>Shop</th><th>Total</th><th>Status</th></tr>
+    <tr th:each="o : ${orders}">
+        <td><a th:href="@{/orders/{id}(id=${o.id})}" th:text="'#' + ${o.id}"></a></td>
+        <td th:text="${o.createdOn}"></td><td th:text="${o.customer.fullName}"></td><td th:text="${o.shop.shopName}"></td>
+        <td th:text="'₹' + ${o.total}"></td><td th:text="${o.status}"></td>
+    </tr>
+</table>
+</div>
+</main>
+</div>
+</body>
+</html>

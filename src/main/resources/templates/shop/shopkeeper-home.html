@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('My Shop')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="app-layout">
+<div th:replace="~{fragments/layout :: side}"></div>
+<main>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<div class="grid">
+    <div class="card"><p>Delivered sales</p><h2 th:text="'₹' + ${summary.sales}"></h2></div>
+    <div class="card"><p>Delivered orders</p><h2 th:text="${summary.delivered}"></h2></div>
+    <div class="card"><p>New orders</p><h2 th:text="${summary.pending}"></h2></div>
+</div>
+<form class="card stack" th:action="@{/shopkeeper/delivery}" method="post">
+    <h3>Delivery settings</h3>
+    <p class="bad" th:if="${shop.deliveryRadiusKm == null}">Set your delivery radius now. Customers cannot see your products until you do.</p>
+    <label>Delivery radius (km)</label><input name="deliveryRadiusKm" type="number" step="0.1" min="0.1" max="100" th:value="${shop.deliveryRadiusKm}" required>
+    <label>Default delivery fee (₹, used if no slab matches)</label><input name="deliveryFee" type="number" step="0.01" min="0" max="10000" th:value="${shop.deliveryFee}" required>
+    <h4>Order-value delivery fee slabs</h4>
+    <p class="muted">Example: ₹10 up to ₹100, ₹20 up to ₹500, and ₹0 above ₹500. Add rows in increasing order value.</p>
+    <div class="grid">
+      <div><label>Up to order value (₹)</label><input name="maximumOrderValue" type="number" min="0.01" step="0.01" th:value="${shop.deliveryFeeRules.size() > 0 ? shop.deliveryFeeRules[0].maximumOrderValue : 100}" required></div>
+      <div><label>Delivery fee (₹)</label><input name="slabFee" type="number" min="0" step="0.01" th:value="${shop.deliveryFeeRules.size() > 0 ? shop.deliveryFeeRules[0].fee : 10}" required></div>
+      <div><label>Up to order value (₹)</label><input name="maximumOrderValue" type="number" min="0.01" step="0.01" th:value="${shop.deliveryFeeRules.size() > 1 ? shop.deliveryFeeRules[1].maximumOrderValue : 500}" required></div>
+      <div><label>Delivery fee (₹)</label><input name="slabFee" type="number" min="0" step="0.01" th:value="${shop.deliveryFeeRules.size() > 1 ? shop.deliveryFeeRules[1].fee : 20}" required></div>
+      <div><label>Up to order value (₹)</label><input name="maximumOrderValue" type="number" min="0.01" step="0.01" th:value="${shop.deliveryFeeRules.size() > 2 ? shop.deliveryFeeRules[2].maximumOrderValue : 999999}" required></div>
+      <div><label>Delivery fee (₹)</label><input name="slabFee" type="number" min="0" step="0.01" th:value="${shop.deliveryFeeRules.size() > 2 ? shop.deliveryFeeRules[2].fee : 0}" required></div>
+    </div>
+    <button>Save delivery settings</button>
+</form>
+<form class="card stack" th:action="@{/shopkeeper/shop}" method="post">
+    <h3>Shop details</h3>
+    <p class="bad" th:if="${shop.latitude == null}">Add your location, otherwise customers cannot see your shop.</p>
+    <label>Name</label><input name="shopName" th:value="${shop.shopName}" required>
+    <label>Address</label><textarea name="shopAddress" th:text="${shop.shopAddress}" required></textarea>
+    <label>Latitude</label><input id="latitude" name="latitude" type="number" step="any" th:value="${shop.latitude}" required>
+    <label>Longitude</label><input id="longitude" name="longitude" type="number" step="any" th:value="${shop.longitude}" required>
+    <button type="button" onclick="useMyLocation()">Use my current GPS location</button>
+    <p class="muted">Click the map or drag the marker to set your shop location.</p><div id="location-map" style="height:320px;border-radius:12px"></div>
+    <button>Save</button>
+    <p class="muted" id="geo-msg"></p>
+</form>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script th:src="@{/js/location.js}"></script>
+</main>
+</div>
+</body>
+</html>

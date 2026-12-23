@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Customer Registration</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+	<div class="auth-container">
+
+		<div class="auth-card">
+			<div class="error-container" th:if="${errorMessage}">
+				<p class="error-message" th:text="${errorMessage}"></p>
+			</div>
+			<h1>Create Account</h1>
+			<p class="subtitle">Join RetailConnect as a customer</p>
+
+			<form th:action="@{/users/customer/register}" method="post">
+
+				<label>Full Name</label> <input type="text" name="fullName" required>
+
+				<label>Email</label> <input type="email" name="email" required>
+
+				<label>Phone Number</label> <input type="tel" name="phone" required>
+
+				<label>Password</label> <input type="password" name="password"
+					required> <input type="hidden" name="role" value="CUSTOMER">
+
+				<button type="submit">Register</button>
+			</form>
+
+			<p class="bottom-text">
+				Already have an account? <a th:href="@{/users/login}">Login</a>
+			</p>
+		</div>
+	</div>
+
+</body>
+</html>

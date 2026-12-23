@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Categories')}"></head>
+
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+
+<div class="admin-layout">
+<div th:replace="~{fragments/layout :: side}"></div>
+<main class="container">
+
+
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+
+    <div class="page-header">
+        <div>
+            <h1>Category Management</h1>
+            <p>Manage product categories for your platform.</p>
+        </div>
+    </div>
+
+    <!-- Add Category -->
+    <div class="card">
+        <h3>Add New Category</h3>
+
+        <form th:action="@{/admin/categories}" method="post"
+              style="display: flex; gap: 12px; margin-top: 15px;">
+
+            <input type="text"
+                   name="name"
+                   maxlength="60"
+                   placeholder="Enter category name"
+                   required
+                   style="flex: 1;">
+
+            <button type="submit">+ Add Category</button>
+
+        </form>
+    </div>
+
+    <!-- Category List -->
+    <div class="card" style="margin-top: 24px;">
+
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3>All Categories</h3>
+            <span th:text="${#lists.size(categories)} + ' Categories'"></span>
+        </div>
+
+        <p th:if="${#lists.isEmpty(categories)}"
+           style="text-align: center; padding: 30px;">
+            No categories available yet.
+        </p>
+
+        <table th:unless="${#lists.isEmpty(categories)}"
+               style="width: 100%; margin-top: 15px; border-collapse: collapse;">
+
+            <thead>
+                <tr>
+                    <th style="text-align: left; padding: 12px;">#</th>
+                    <th style="text-align: left; padding: 12px;">Category Name</th>
+                    <th style="text-align: right; padding: 12px;">Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr th:each="c, stat : ${categories}"
+                    style="border-top: 1px solid #ddd;">
+
+                    <td style="padding: 14px;"
+                        th:text="${stat.count}"></td>
+
+                    <td style="padding: 14px; font-weight: 500;"
+                        th:text="${c.name}"></td>
+
+                    <td style="padding: 14px; text-align: right;">
+                        <form th:action="@{/admin/categories/{id}/delete(id=${c.id})}"
+                              method="post"
+                              style="display: inline;">
+
+                            <button type="submit" class="danger">
+                                Delete
+                            </button>
+
+                        </form>
+                    </td>
+
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+</div>
+
+</body>
+</html>

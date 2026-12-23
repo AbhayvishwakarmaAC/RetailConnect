@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | Retail-Connect</title>
+<link rel="stylesheet" th:href="@{/css/admin.css}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+
+	<div class="admin-layout">
+
+		<div th:replace="~{fragments/layout :: side}"></div>
+
+		<main class="main-content">
+
+			<div class="error-container" th:if="${error}">
+
+				<p class="error-message" th:text="${error}"></p>
+
+			</div>
+
+			<div th:if="${successMessage}" class="success-message"
+				th:text="${successMessage}"></div>
+
+			<header class="topbar">
+				<div>
+					<h2>Admin Dashboard</h2>
+					<p>Welcome to My Retail-Connect administration.</p>
+				</div>
+				<div class="admin-profile">Administrator</div>
+			</header>
+
+			<section class="stats-grid">
+
+				<div class="stat-card">
+					<p>Total Users</p>
+					<h2 th:text="${totalUsers}">0</h2>
+				</div>
+
+				<div class="stat-card green">
+					<p>Active Users</p>
+					<h2 th:text="${activeUsers}">0</h2>
+				</div>
+
+				<div class="stat-card red">
+					<p>Inactive Users</p>
+					<h2 th:text="${inactiveUsers}">0</h2>
+				</div>
+
+				<div class="stat-card orange">
+					<p>Pending Shopkeepers</p>
+					<h2 th:text="${pendingShopkeepers}">0</h2>
+				</div>
+
+							<div class="stat-card"><p>Total Customers</p><h2 th:text="${stats.totalCustomerUsers}">0</h2></div>
+				<div class="stat-card"><p>Total Shopkeepers</p><h2 th:text="${stats.totalShopkeepers}">0</h2></div>
+				<div class="stat-card"><p>Approved Shopkeepers</p><h2 th:text="${stats.approvedShopkeepers}">0</h2></div>
+				<div class="stat-card"><p>Total Products</p><h2 th:text="${stats.totalProducts}">0</h2></div>
+				<div class="stat-card"><p>Total Orders</p><h2 th:text="${stats.totalOrders}">0</h2></div>
+				<div class="stat-card"><p>Pending Orders</p><h2 th:text="${stats.pendingOrders}">0</h2></div>
+				<div class="stat-card"><p>Completed Orders</p><h2 th:text="${stats.completedOrders}">0</h2></div>
+				<div class="stat-card"><p>Open Complaints</p><h2 th:text="${stats.openComplaints}">0</h2></div>
+				<div class="stat-card"><p>Resolved Complaints</p><h2 th:text="${stats.resolvedComplaints}">0</h2></div>
+</section>
+
+			<section class="content-card">
+				<div class="section-heading">
+					<h3>Quick Management</h3>
+				</div>
+
+				<div class="quick-links">
+					<a th:href="@{/admin/users}" class="action-card">
+						<h3>Manage Users</h3>
+						<p>View and manage all registered users.</p>
+					</a> <a th:href="@{/admin/shopkeepers/pending}" class="action-card">
+						<h3>Verify Shopkeepers</h3>
+						<p>Review pending shopkeeper registrations.</p>
+					</a> <a th:href="@{/admin/users/active}" class="action-card">
+						<h3>Active Accounts</h3>
+						<p>View currently active accounts.</p>
+					</a> <a th:href="@{/admin/users/inactive}" class="action-card">
+						<h3>Inactive Accounts</h3>
+						<p>Review deactivated accounts.</p>
+					</a> <a th:href="@{/admin/create}" class="action-card">
+
+						<h3>Create New Admin</h3>
+
+						<p>Register another administrator for My Dukan Connect.</p>
+					</a>
+				</div>
+			</section>
+
+		</main>
+	</div>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Shop')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="app-layout">
+<div th:replace="~{fragments/layout :: side}"></div>
+<main>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<div class="card">
+    <h3>Your location</h3>
+    <form th:action="@{/customer/location}" method="post">
+        <input id="latitude" name="latitude" type="number" step="any" placeholder="Latitude" th:value="${customer.latitude}" required>
+        <input id="longitude" name="longitude" type="number" step="any" placeholder="Longitude" th:value="${customer.longitude}" required>
+        <button type="button" onclick="useMyLocation()">Use my current GPS location</button>
+        <p class="muted">Click the map or drag the marker to set your delivery location.</p><div id="location-map" style="height:320px;border-radius:12px;margin:12px 0"></div>
+        <button>Save</button>
+    </form>
+    <p class="muted" id="geo-msg">You can also type coordinates (copy them from any map app).</p>
+</div>
+<div class="card">
+    <h3>Shops that deliver to you</h3>
+    <p th:if="${#lists.isEmpty(shops)}">No shops yet. Save your location first.</p>
+    <p th:each="s : ${shops}">
+        <a th:href="@{/customer/home(shop=${s.id})}" th:text="${s.name}"></a>
+        <span class="muted" th:text="${s.address + ' · about ' + #numbers.formatDecimal(s.distanceKm, 1, 1) + ' km · base delivery ₹' + s.deliveryFee}"></span>
+    </p>
+</div>
+<form class="card" th:action="@{/customer/home}" method="get">
+    <input name="q" th:value="${q}" placeholder="Search products">
+    <select name="category">
+        <option value="">All categories</option>
+        <option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}" th:selected="${c.id == category}"></option>
+    </select>
+    <select name="sort">
+        <option value="name" th:selected="${sort == 'name'}">Name</option>
+        <option value="priceAsc" th:selected="${sort == 'priceAsc'}">Price: low to high</option>
+        <option value="priceDesc" th:selected="${sort == 'priceDesc'}">Price: high to low</option>
+    </select>
+    <input type="hidden" name="shop" th:if="${shop != null}" th:value="${shop}">
+    <button>Apply</button>
+</form>
+<div class="grid">
+    <div class="card" th:each="p : ${products}">
+        <img class="thumb" th:if="${p.hasImage}" th:src="@{/images/product/{id}(id=${p.id},thumb=true)}" th:alt="${p.name}">
+        <div class="thumb noimg" th:unless="${p.hasImage}">No image</div>
+        <h4><a th:href="@{/customer/product/{id}(id=${p.id})}" th:text="${p.name}"></a></h4>
+        <p th:text="'₹' + ${p.price}"></p>
+        <p class="muted" th:text="${p.shop.shopName + ' · delivery fee depends on order value'}"></p>
+        <p th:if="${p.stock == 0}" class="bad">Out of stock</p>
+        <form th:if="${p.stock > 0}" th:action="@{/customer/cart/add}" method="post">
+            <input type="hidden" name="productId" th:value="${p.id}"><button>Add to cart</button>
+        </form>
+    </div>
+</div>
+<p>
+</p>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script th:src="@{/js/location.js}"></script>
+</main>
+</div>
+</body>
+</html>

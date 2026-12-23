@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Shopkeepers | Admin</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+
+<div class="admin-layout">
+
+    <div th:replace="~{fragments/layout :: side}"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>All Shopkeepers</h2>
+                <p>View all registered shopkeepers and their verification status.</p>
+            </div>
+        </header>
+
+        <section class="content-card">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Shop Name</th>
+                        <th>Owner Name</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="shop : ${shopkeepers}">
+                        <td th:text="${shop.id}"></td>
+                        <td th:text="${shop.shopName}"></td>
+                        <td th:text="${shop.user.fullName}"></td>
+                        <td th:text="${shop.user.email}"></td>
+                        <td th:text="${shop.status}"></td>
+                        <td>
+                            <a class="btn btn-view"
+                               th:href="@{/admin/shopkeepers/{id}(id=${shop.id})}">
+                                View Details
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(shopkeepers)}">
+                        <td colspan="6">No shopkeepers found.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>

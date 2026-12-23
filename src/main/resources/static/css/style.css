@@ -1,0 +1,167 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f5f9;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+}
+
+.auth-card {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+}
+
+h1 {
+    text-align: center;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+h1 span {
+    color: #2878e5;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+h3 {
+    margin: 22px 0 15px;
+    color: #2878e5;
+}
+
+label {
+    display: block;
+    margin: 14px 0 7px;
+    font-weight: bold;
+    color: #333;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus, textarea:focus {
+    border-color: #2878e5;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    background: #2878e5;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 22px;
+}
+
+button:hover {
+    background: #155fc2;
+}
+
+.bottom-text {
+    text-align: center;
+    margin-top: 18px;
+    color: #666;
+    font-size: 14px;
+}
+
+a {
+    color: #2878e5;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+
+.success-alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    background: #e8f8ef;
+    border: 1px solid #a8e6bf;
+    border-left: 5px solid #28a745;
+
+    color: #155724;
+    padding: 15px 18px;
+    border-radius: 10px;
+
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+.success-icon {
+    background: #28a745;
+    color: white;
+
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.success-alert strong {
+    font-size: 15px;
+}
+
+.success-alert p {
+    margin: 4px 0 0;
+    font-size: 13px;
+}
+
+.error-container {
+    background-color: #fff0f0;
+    border: 1px solid #f5b5b5;
+    border-left: 4px solid #dc3545;
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.error-message {
+    color: #dc3545;
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0;
+}

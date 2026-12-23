@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Products')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+<div class="app-layout">
+<div th:replace="~{fragments/layout :: side}"></div>
+<main>
+<div th:replace="~{fragments/layout :: flash}"></div>
+<form class="card stack" th:action="@{/shopkeeper/products}" method="post" enctype="multipart/form-data">
+    <h3 th:text="${editing == null ? 'Add product' : 'Edit product'}"></h3>
+    <input type="hidden" name="id" th:value="${editing?.id}">
+    <input name="name" placeholder="Name" maxlength="120" th:value="${editing?.name}" required>
+    <textarea name="description" placeholder="Description" maxlength="1000" th:text="${editing?.description}"></textarea>
+    <select name="categoryId"><option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}" th:selected="${editing?.category?.id == c.id}"></option></select>
+    <input name="price" type="number" step="0.01" min="1" placeholder="Price" th:value="${editing?.price}" required>
+    <input name="stock" type="number" min="0" placeholder="Stock" th:value="${editing?.stock}" required>
+    <label><input type="checkbox" name="active" value="true" th:checked="${editing == null or editing.active}"> Active</label>
+    <input type="hidden" name="_active" value="on">
+    <input type="file" name="image" accept="image/jpeg,image/png">
+    <button>Save</button>
+</form>
+<div class="card scroll"><table>
+    <tr><th></th><th>Name</th><th>Price</th><th>Stock</th><th>Active</th><th></th></tr>
+    <tr th:each="p : ${products}">
+        <td><img th:if="${p.hasImage}" th:src="@{/images/product/{id}(id=${p.id},thumb=true)}" width="60" alt=""></td>
+        <td th:text="${p.name}"></td><td th:text="'₹' + ${p.price}"></td><td th:text="${p.stock}"></td><td th:text="${p.active ? 'Yes' : 'No'}"></td>
+        <td><a th:href="@{/shopkeeper/products(edit=${p.id})}">Edit</a>
+            <form class="inline" th:action="@{/shopkeeper/products/{id}/delete(id=${p.id})}" method="post"><button class="danger">Delete</button></form></td>
+    </tr>
+</table>
+</div>
+</main>
+</div>
+</body>
+</html>

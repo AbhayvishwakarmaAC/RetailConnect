@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Users | Admin</title>
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<nav th:replace="~{fragments/layout :: nav}"></nav>
+
+<div class="admin-layout">
+
+    <div th:replace="~{fragments/layout :: side}"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>All Users</h2>
+                <p>Manage customer and shopkeeper accounts.</p>
+            </div>
+        </header>
+
+        <div th:if="${successMessage}" class="alert success"
+             th:text="${successMessage}"></div>
+
+        <div th:if="${errorMessage}" class="alert error"
+             th:text="${errorMessage}"></div>
+
+        <section class="content-card">
+
+            <div class="section-heading">
+                <h3>Registered Users</h3>
+                <span class="count-badge"
+                      th:text="${#lists.size(users)} + ' Users'">0 Users</span>
+            </div>
+
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="user : ${users}">
+                        <td th:text="${user.userId}"></td>
+                        <td th:text="${user.fullName}"></td>
+                        <td th:text="${user.email}"></td>
+                        <td th:text="${user.phone}"></td>
+
+                        <td>
+                            <span class="role-badge"
+                                  th:text="${user.role}"></span>
+                        </td>
+
+                        <td>
+                            <span th:class="${user.isActive} ? 'status active' : 'status inactive'"
+                                  th:text="${user.isActive} ? 'ACTIVE' : 'INACTIVE'">
+                            </span>
+                        </td>
+
+                        <td class="action-buttons">
+
+                            <a th:if="${user.role.name() == 'SHOPKEEPER'}"
+                               th:href="@{/admin/shopkeepers/{id}(id=${user.userId})}"
+                               class="btn btn-view">View</a>
+
+                            <form th:if="${user.isActive}"
+                                  th:action="@{/admin/users/deactivate/{id}(id=${user.userId})}"
+                                  method="post">
+                                <button class="btn btn-danger" type="submit">
+                                    Deactivate
+                                </button>
+                            </form>
+
+                            <form th:unless="${user.isActive}"
+                                  th:action="@{/admin/users/activate/{id}(id=${user.userId})}"
+                                  method="post">
+                                <button class="btn btn-success" type="submit">
+                                    Activate
+                                </button>
+                            </form>
+
+                        </td>
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(users)}">
+                        <td colspan="7" class="empty-state">
+                            No users found.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+</div>
+
+</body>
+</html>
